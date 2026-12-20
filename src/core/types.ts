@@ -73,6 +73,10 @@ export type SoundPreset =
   | 'nixie'
   | 'morse'
   | 'carabiner'
+  | 'ui_glass'
+  | 'ui_soft'
+  | 'ui_crisp'
+  | 'ui_danger'
   | 'none';
 
 export interface StageMetrics {

@@ -27,7 +27,7 @@ export function createSwipeButton(
 }
 
 /**
- * Registers all 72 built-in skins and defines the `<tactile-swipe>` custom element.
+ * Registers all 82 built-in skins and defines the `<tactile-swipe>` custom element.
  */
 export function registerTactileSwipeElement(tagName = 'tactile-swipe'): void {
   registerSkins(...skinList);
@@ -112,6 +112,16 @@ export {
   nixieSkin,
   morseSkin,
   carabinerSkin,
+  liquidGlassSkin,
+  iosShimmerSkin,
+  linearDarkSkin,
+  fintechPaySkin,
+  dangerZoneSkin,
+  braunRamsSkin,
+  op1StudioSkin,
+  softClaySkin,
+  spotlightBorderSkin,
+  editorialInkSkin,
 } from './skins';
 
 export type {

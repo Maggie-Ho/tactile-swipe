@@ -646,6 +646,40 @@ export class SoundEngine {
         }
         break;
       }
+      case 'ui_glass': {
+        // Silky VisionOS / Liquid Glass micro-taptic crystalline tick
+        if (this.accumDist >= 0.085) {
+          this.accumDist %= 0.085;
+          const f = 1480 + progress * 520;
+          this.playTone(ctx, now, f, f * 0.98, 0.022, 0.032, 'sine');
+        }
+        break;
+      }
+      case 'ui_soft': {
+        // Warm Dieter Rams / Soft Clay muted polymer haptic tap
+        if (this.accumDist >= 0.095) {
+          this.accumDist %= 0.095;
+          this.playTone(ctx, now, 420 + progress * 160, 220, 0.018, 0.045, 'sine');
+        }
+        break;
+      }
+      case 'ui_crisp': {
+        // Ultra-crisp Linear / OP-1 precision micro-encoder tick
+        if (this.accumDist >= 0.07) {
+          this.accumDist %= 0.07;
+          this.playTone(ctx, now, 2400 + progress * 450, 1600, 0.010, 0.045, 'triangle');
+        }
+        break;
+      }
+      case 'ui_danger': {
+        // Tense rising warning pulse as thumb approaches destructive confirm
+        if (this.accumDist >= 0.085) {
+          this.accumDist %= 0.085;
+          const f = 300 + progress * 320;
+          this.playTone(ctx, now, f, f * 0.88, 0.026, 0.05 + progress * 0.035, 'triangle');
+        }
+        break;
+      }
     }
   }
 
@@ -998,9 +1032,28 @@ export class SoundEngine {
         this.playTone(ctx, now + 0.11, 750, 750, 0.18, 0.085, 'sine');
         break;
       case 'carabiner':
-        // Ultra-crisp climbing carabiner aluminum wire-gate SNAP!
         this.playTone(ctx, now, 2850, 1180, 0.024, 0.16, 'triangle');
         this.playTone(ctx, now + 0.028, 3900, 3820, 0.16, 0.065, 'sine');
+        break;
+      case 'ui_glass':
+        // Crystal clear Apple-style harmonic confirmation chime
+        this.playTone(ctx, now, 1174.66, 1174.66, 0.22, 0.06, 'sine');
+        this.playTone(ctx, now + 0.05, 1760.0, 1760.0, 0.30, 0.055, 'sine');
+        break;
+      case 'ui_soft':
+        // Warm minimalist tactile click + gentle fifth
+        this.playTone(ctx, now, 523.25, 523.25, 0.16, 0.065, 'sine');
+        this.playTone(ctx, now + 0.045, 783.99, 783.99, 0.22, 0.055, 'sine');
+        break;
+      case 'ui_crisp':
+        // Crisp modern fintech / Linear confirmation double-tap
+        this.playTone(ctx, now, 880.0, 880.0, 0.10, 0.065, 'sine');
+        this.playTone(ctx, now + 0.055, 1318.51, 1318.51, 0.18, 0.065, 'sine');
+        break;
+      case 'ui_danger':
+        // Decisive low-mid confirmation thud + subtle resolution tone
+        this.playTone(ctx, now, 260, 110, 0.09, 0.13, 'triangle');
+        this.playTone(ctx, now + 0.05, 520, 440, 0.14, 0.065, 'sine');
         break;
     }
   }

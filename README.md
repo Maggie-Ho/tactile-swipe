@@ -1,6 +1,6 @@
 # tactile-swipe
 
-**72 original, shader-driven physical swipe buttons** with a single shared WebGL2 pool, procedural materials, 2D physics particles, Web Audio foley, async API rollback, and **zero runtime dependencies**.
+**82 original, shader-driven physical & modern UI swipe buttons** (72 tactile physical metaphors + 10 drop-in Modern UI production skins) with a single shared WebGL2 pool, procedural materials, 2D physics particles, Web Audio foley, async API rollback, and **zero runtime dependencies**.
 
 Built to solve two real product problems:
 1. **Intentional confirmation for irreversible actions** (deployments, deletions, payments, security locks) without annoying double-confirmation modals.
@@ -11,7 +11,7 @@ Built to solve two real product problems:
 ## Highlights
 
 - **Tree-Shakeable Per-Skin Imports**: Import only the single skin you need (`tactile-swipe/core` + `tactile-swipe/skins/espresso` ≈ **18 KB gzip** total; individual skins are **1.5–3.5 KB gzip**).
-- **Single Shared WebGL2 Context Pool**: Renders 72–100+ buttons simultaneously through ONE offscreen WebGL2 context with cached `WebGLProgram`s—completely bypassing the browser 16-WebGL-context limit.
+- **Single Shared WebGL2 Context Pool**: Renders 82–100+ buttons simultaneously through ONE offscreen WebGL2 context with cached `WebGLProgram`s—completely bypassing the browser 16-WebGL-context limit.
 - **Production Async Lifecycle**: `onComplete` accepts a `Promise` — displays an optional `loadingLabel`, locks while pending, and **automatically springs back to 0%** + triggers `onError` if your API fails.
 - **Zero External Image Assets**: 100% procedural GLSL materials + real-time HiDPI English/CJK text & relief heightmap baking.
 - **Framework Ready**: First-class TypeScript wrappers for **React**, **Vue 3**, **Vanilla JS**, and native **Web Components (`<tactile-swipe>`)**.
@@ -105,14 +105,15 @@ const btn = createSwipeButton(document.querySelector('#slot')!, {
 
 ---
 
-## 72 Original Skins by Use Case
+## 82 Original Skins by Use Case
 
-- **⭐ Featured Picks (16)**: `match`, `bolt`, `scratch`, `shutter`, `peel`, `tear`, `espresso`, `champagne`, `chronograph`, `microscope`, `prism`, `scroll`, `vinyl`, `shoji`, `aurora`, `throttle`
+- **💎 Modern UI Production (10)**: `liquid_glass`, `ios_shimmer`, `linear_dark`, `fintech_pay`, `danger_zone`, `braun_rams`, `op1_studio`, `soft_clay`, `spotlight_border`, `editorial_ink`
+- **⭐ Featured Picks (20)**: `liquid_glass`, `linear_dark`, `fintech_pay`, `braun_rams`, `match`, `bolt`, `scratch`, `shutter`, `peel`, `tear`, `espresso`, `champagne`, `chronograph`, `microscope`, `prism`, `scroll`, `vinyl`, `shoji`, `aurora`, `throttle`
 - **🛡️ High-Risk & Security (11)**: `bolt`, `breaker`, `vault`, `zip_tie`, `carabiner`, `throttle`, `fuse`, `telegraph`, `subway`, `radar`, `stamp`
 - **🎁 Unbox, Promo & Reveal (10)**: `tear`, `scratch`, `ribbon`, `chocolate`, `champagne`, `peel`, `curtain`, `pocket_watch`, `wax`, `origami`
 - **☕ Checkout & Lifestyle (12)**: `espresso`, `tea`, `pulltab`, `butter`, `frost`, `wiper`, `blinds`, `tide`, `shoji`, `shoe_polish`, `ceramic`, `loom`
 - **🎛️ Media, Audio & Tools (24)**: `fader`, `tape`, `vinyl`, `comb`, `bow`, `tuner`, `shutter`, `floppy`, `typewriter`, `morse`, `microscope`, `compass`, `caliper`, `measure`, `chronograph`, `seismograph`, `highlighter`, `chalk`, `scroll`, `saw`, `roller`, `syringe`, `abacus`, `nixie`
-- **🚀 Launch, Science & Play (15)**: `match`, `zippo`, `magnet`, `eclipse`, `prism`, `aurora`, `hourglass`, `domino`, `pinball`, `cards`, `bowling`, `skateboard`, `curling`, `chalk_cue`
+- **🚀 Launch, Science & Play (15)**: `match`, `zippo`, `magnet`, `eclipse`, `prism`, `aurora`, `hourglass`, `domino`, `pinball`, `cards`, `bowling`, `skateboard`, `curling`, `chalk_cue`, `velcro`
 
 ---
 
@@ -120,7 +121,7 @@ const btn = createSwipeButton(document.querySelector('#slot')!, {
 
 ```bash
 npm install
-npm run dev        # Open 72-skin Museum & Code Docs Playground
+npm run dev        # Open 82-skin Museum & Code Docs Playground
 npm run build      # Build Playground static site (dist/)
 npm run build:lib  # Build multi-entry tree-shakeable library + .d.ts (dist-lib/)
 npm run typecheck  # Strict TypeScript check
@@ -128,6 +129,6 @@ npm run typecheck  # Strict TypeScript check
 
 ## Contributing & License
 
-Want to add skin #73? Read [CONTRIBUTING.md](./CONTRIBUTING.md) — every skin is a single self-contained file in `src/skins/`.
+Want to add skin #83? Read [CONTRIBUTING.md](./CONTRIBUTING.md) — every skin is a single self-contained file in `src/skins/`.
 
 MIT © 2026 tactile-swipe contributors

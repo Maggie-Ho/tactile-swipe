@@ -71,6 +71,16 @@ import { throttleSkin } from './throttle';
 import { nixieSkin } from './nixie';
 import { morseSkin } from './morse';
 import { carabinerSkin } from './carabiner';
+import { liquidGlassSkin } from './liquid_glass';
+import { iosShimmerSkin } from './ios_shimmer';
+import { linearDarkSkin } from './linear_dark';
+import { fintechPaySkin } from './fintech_pay';
+import { dangerZoneSkin } from './danger_zone';
+import { braunRamsSkin } from './braun_rams';
+import { op1StudioSkin } from './op1_studio';
+import { softClaySkin } from './soft_clay';
+import { spotlightBorderSkin } from './spotlight_border';
+import { editorialInkSkin } from './editorial_ink';
 
 export {
   matchSkin,
@@ -145,6 +155,16 @@ export {
   nixieSkin,
   morseSkin,
   carabinerSkin,
+  liquidGlassSkin,
+  iosShimmerSkin,
+  linearDarkSkin,
+  fintechPaySkin,
+  dangerZoneSkin,
+  braunRamsSkin,
+  op1StudioSkin,
+  softClaySkin,
+  spotlightBorderSkin,
+  editorialInkSkin,
 };
 
 export const builtInSkins: Record<string, SwipeSkin> = {
@@ -220,6 +240,16 @@ export const builtInSkins: Record<string, SwipeSkin> = {
   nixie: nixieSkin,
   morse: morseSkin,
   carabiner: carabinerSkin,
+  liquid_glass: liquidGlassSkin,
+  ios_shimmer: iosShimmerSkin,
+  linear_dark: linearDarkSkin,
+  fintech_pay: fintechPaySkin,
+  danger_zone: dangerZoneSkin,
+  braun_rams: braunRamsSkin,
+  op1_studio: op1StudioSkin,
+  soft_clay: softClaySkin,
+  spotlight_border: spotlightBorderSkin,
+  editorial_ink: editorialInkSkin,
 };
 
 export const skinList: SwipeSkin[] = Object.values(builtInSkins);

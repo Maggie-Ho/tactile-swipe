@@ -5,9 +5,13 @@ interface LocalePreset {
   [skinId: string]: { label: string; doneLabel: string };
 }
 
-type UseCaseFilter = 'featured' | 'all' | 'security' | 'promo' | 'lifestyle' | 'tools' | 'play';
+type UseCaseFilter = 'featured' | 'modern' | 'all' | 'security' | 'promo' | 'lifestyle' | 'tools' | 'play';
 
 const FEATURED_IDS = new Set([
+  'liquid_glass',
+  'linear_dark',
+  'fintech_pay',
+  'braun_rams',
   'match',
   'bolt',
   'scratch',
@@ -27,6 +31,17 @@ const FEATURED_IDS = new Set([
 ]);
 
 const SKIN_USE_CASE: Record<string, Exclude<UseCaseFilter, 'featured' | 'all'>> = {
+  // 💎 Modern UI Production (10)
+  liquid_glass: 'modern',
+  ios_shimmer: 'modern',
+  linear_dark: 'modern',
+  fintech_pay: 'modern',
+  danger_zone: 'modern',
+  braun_rams: 'modern',
+  op1_studio: 'modern',
+  soft_clay: 'modern',
+  spotlight_border: 'modern',
+  editorial_ink: 'modern',
   // 🛡️ High-Risk & Security (11)
   bolt: 'security',
   breaker: 'security',
@@ -107,6 +122,7 @@ const SKIN_USE_CASE: Record<string, Exclude<UseCaseFilter, 'featured' | 'all'>> 
 
 const FILTERS: { id: UseCaseFilter; label: string }[] = [
   { id: 'featured', label: `⭐ Featured (${FEATURED_IDS.size})` },
+  { id: 'modern', label: '💎 Modern UI (10)' },
   { id: 'all', label: `All (${skinList.length})` },
   { id: 'security', label: '🛡️ High-Risk & Security' },
   { id: 'promo', label: '🎁 Unbox & Promo' },
@@ -189,6 +205,16 @@ const PRESETS: Record<'en' | 'zh', LocalePreset> = {
     nixie: { label: 'Charge nixie tubes', doneLabel: '1984 · LIT' },
     morse: { label: 'Slide to transmit', doneLabel: '· − ·  SENT' },
     carabiner: { label: 'Clip to secure', doneLabel: 'CLIPPED IN ✓' },
+    liquid_glass: { label: 'Slide to unlock', doneLabel: 'UNLOCKED' },
+    ios_shimmer: { label: 'Slide to power off', doneLabel: 'UNLOCKED' },
+    linear_dark: { label: 'Slide to deploy v2.4', doneLabel: 'DEPLOYED ✓' },
+    fintech_pay: { label: 'Slide to pay $49.00', doneLabel: 'PAID · $49.00' },
+    danger_zone: { label: 'Slide to delete repo', doneLabel: 'DELETED' },
+    braun_rams: { label: 'Slide to engage', doneLabel: 'ACTIVE · ON' },
+    op1_studio: { label: 'Slide to render', doneLabel: 'RENDERED ✓' },
+    soft_clay: { label: 'Slide to confirm', doneLabel: 'CONFIRMED ✓' },
+    spotlight_border: { label: 'Slide to launch AI', doneLabel: 'ACTIVATED ✦' },
+    editorial_ink: { label: 'Slide to publish', doneLabel: 'PUBLISHED' },
   },
   zh: {
     match: { label: '划燃火柴发布', doneLabel: '已点火上线' },
@@ -263,6 +289,16 @@ const PRESETS: Record<'en' | 'zh', LocalePreset> = {
     nixie: { label: '高压点亮复古辉光管', doneLabel: '1984 点亮' },
     morse: { label: '拍发电报莫尔斯码', doneLabel: '电波已发' },
     carabiner: { label: '攀岩登山扣挂绳锁', doneLabel: '锁门扣紧 ✓' },
+    liquid_glass: { label: '滑动液态玻璃解锁', doneLabel: '已解锁' },
+    ios_shimmer: { label: '滑动流光解锁确认', doneLabel: '已解锁' },
+    linear_dark: { label: '滑动部署至生产环境', doneLabel: '已部署 ✓' },
+    fintech_pay: { label: '右滑支付 ¥349.00', doneLabel: '支付成功 ✓' },
+    danger_zone: { label: '滑动永久删除仓库', doneLabel: '已永久删除' },
+    braun_rams: { label: '推至右侧启动系统', doneLabel: '运行中 · ON' },
+    op1_studio: { label: '滑动导出音频工程', doneLabel: '已导出 ✓' },
+    soft_clay: { label: '轻滑确认提交操作', doneLabel: '已确认 ✓' },
+    spotlight_border: { label: '滑动激活智能引擎', doneLabel: '已激活 ✦' },
+    editorial_ink: { label: '滑动发布本期专栏', doneLabel: '已发布' },
   },
 };
 
@@ -362,8 +398,8 @@ app.innerHTML = `
   <main class="studio">
     <header class="studio-header">
       <div>
-        <p class="brand-eyebrow">tactile-swipe · v0.7 · Open-Source Physical Swipe Library</p>
-        <h1 class="brand-title">72 Original Physical Swipe Buttons</h1>
+        <p class="brand-eyebrow">tactile-swipe · v0.8 · Open-Source Physical &amp; Modern UI Swipe Library</p>
+        <h1 class="brand-title">82 Original Physical &amp; Modern UI Swipe Buttons</h1>
         <p class="brand-sub">Tree-shakeable per-skin imports · React / Vue 3 / Vanilla / Web Component · async rollback · zero runtime deps</p>
       </div>
       <div class="toolbar">
@@ -381,14 +417,14 @@ app.innerHTML = `
             `<button class="filter-pill" type="button" data-filter="${f.id}" data-active="${f.id === 'featured'}">${f.label}</button>`
         ).join('')}
       </nav>
-      <input id="search-input" class="search-input" type="search" placeholder="Search 72 skins (espresso, bolt, 咖啡, 安全)..." />
+      <input id="search-input" class="search-input" type="search" placeholder="Search 82 skins (liquid, linear, espresso, 玻璃, 支付)..." />
     </div>
 
     <section class="gallery-grid" id="gallery-grid"></section>
 
     <div class="show-all-banner" id="show-all-banner">
-      <span>Showing 16 hand-picked <strong>Featured</strong> skins — all 72 original skins are ready to explore.</span>
-      <button id="btn-show-all" class="tool-btn" type="button">Browse All 72 Skins →</button>
+      <span>Showing ${FEATURED_IDS.size} hand-picked <strong>Featured</strong> skins — 72 physical metaphors + 10 Modern UI production skins ready to explore.</span>
+      <button id="btn-show-all" class="tool-btn" type="button">Browse All 82 Skins →</button>
     </div>
 
     <section class="inspector">
