@@ -1,0 +1,79 @@
+{
+  "name": "tactile-swipe",
+  "version": "0.7.0",
+  "private": false,
+  "description": "72 original shader-driven physical swipe buttons with a shared WebGL2 pool, 2D physics particles, Web Audio foley, async rollback, and zero runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "swipe-button",
+    "slider",
+    "webgl2",
+    "shader",
+    "skeuomorphic",
+    "tactile",
+    "micro-interaction",
+    "web-audio",
+    "react",
+    "vue",
+    "web-components"
+  ],
+  "files": [
+    "dist-lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./core": {
+      "types": "./dist-lib/core.d.ts",
+      "import": "./dist-lib/core.js"
+    },
+    "./react": {
+      "types": "./dist-lib/react.d.ts",
+      "import": "./dist-lib/react.js"
+    },
+    "./vue": {
+      "types": "./dist-lib/vue.d.ts",
+      "import": "./dist-lib/vue.js"
+    },
+    "./skins/*": {
+      "types": "./dist-lib/skins/*.d.ts",
+      "import": "./dist-lib/skins/*.js"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "tsc --noEmit && vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build:lib"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "react": "^19.2.5",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vue": "^3.5.32"
+  }
+}
