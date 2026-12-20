@@ -4,6 +4,15 @@
   "private": false,
   "description": "82 original shader-driven physical & modern UI swipe buttons with a shared WebGL2 pool, 2D physics particles, Web Audio foley, async rollback, and zero runtime dependencies.",
   "license": "MIT",
+  "author": "Maggie-Ho",
+  "homepage": "https://maggie-ho.github.io/tactile-swipe/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maggie-Ho/tactile-swipe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Maggie-Ho/tactile-swipe/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "keywords": [

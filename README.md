@@ -2,6 +2,8 @@
 
 **82 original, shader-driven physical & modern UI swipe buttons** (72 tactile physical metaphors + 10 drop-in Modern UI production skins) with a single shared WebGL2 pool, procedural materials, 2D physics particles, Web Audio foley, async API rollback, and **zero runtime dependencies**.
 
+**[Live Interactive Playground (Try All 82 Skins) →](https://maggie-ho.github.io/tactile-swipe/)** · [MIT License](./LICENSE) · [Contributing](./CONTRIBUTING.md)
+
 Built to solve two real product problems:
 1. **Intentional confirmation for irreversible actions** (deployments, deletions, payments, security locks) without annoying double-confirmation modals.
 2. **Unforgettable tactile polish** at checkout, unboxing, redemption, onboarding, and media control moments.
@@ -131,4 +133,4 @@ npm run typecheck  # Strict TypeScript check
 
 Want to add skin #83? Read [CONTRIBUTING.md](./CONTRIBUTING.md) — every skin is a single self-contained file in `src/skins/`.
 
-MIT © 2026 tactile-swipe contributors
+MIT © 2026 Maggie-Ho
