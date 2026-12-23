@@ -1,6 +1,6 @@
 {
   "name": "tactile-swipe",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": false,
   "description": "82 original shader-driven physical & modern UI swipe buttons with a shared WebGL2 pool, 2D physics particles, Web Audio foley, async rollback, and zero runtime dependencies.",
   "license": "MIT",

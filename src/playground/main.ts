@@ -398,7 +398,7 @@ app.innerHTML = `
   <main class="studio">
     <header class="studio-header">
       <div>
-        <p class="brand-eyebrow">tactile-swipe · v0.8 · Open-Source Physical &amp; Modern UI Swipe Library</p>
+        <p class="brand-eyebrow">tactile-swipe · v0.9 · Open-Source Physical &amp; Modern UI Swipe Library</p>
         <h1 class="brand-title">82 Original Physical &amp; Modern UI Swipe Buttons</h1>
         <p class="brand-sub">Tree-shakeable per-skin imports · React / Vue 3 / Vanilla / Web Component · async rollback · zero runtime deps</p>
       </div>

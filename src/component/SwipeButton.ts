@@ -289,6 +289,7 @@ export function createSwipeButton(
   let rafId = 0;
   let lastTs = performance.now();
   let prevState: SwipeFrameState = controller.getState();
+  let isVisible = true;
 
   const renderSingleFrame = (state: SwipeFrameState) => {
     stage.render(state, metrics);
@@ -296,7 +297,8 @@ export function createSwipeButton(
 
   const needsAnimation = (st: SwipeFrameState): boolean => {
     if (st.dragging || st.status === 'settling' || pendingAsync) return true;
-    if (st.done && skin.continuousDoneAnimation) return true;
+    if (st.done && skin.continuousDoneAnimation && isVisible) return true;
+    if (!st.done && skin.continuousIdleAnimation && isVisible) return true;
     if (st.done && st.doneElapsed < 1.8) return true;
     if (Math.abs(st.velocity) > 0.002 || Math.abs(st.inertia) > 0.002) return true;
     if (st.hover > 0.004 && st.hover < 0.996) return true;
@@ -332,7 +334,26 @@ export function createSwipeButton(
     rafId = requestAnimationFrame(tick);
   };
 
+  let intersectionObserver: IntersectionObserver | null = null;
+  if (typeof IntersectionObserver !== 'undefined') {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        if (isVisible && (skin.continuousIdleAnimation || (controller.getState().done && skin.continuousDoneAnimation))) {
+          wakeLoop();
+        }
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+  }
+
   applySkin(skin);
+  if (skin.continuousIdleAnimation) {
+    wakeLoop();
+  }
 
   if (typeof document !== 'undefined' && 'fonts' in document) {
     document.fonts.ready.then(() => {
@@ -398,6 +419,7 @@ export function createSwipeButton(
       if (autoResetTimer !== null) clearTimeout(autoResetTimer);
       if (rafId !== 0) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      intersectionObserver?.disconnect();
       hitBtn.removeEventListener('pointerdown', onPointerDown);
       hitBtn.removeEventListener('pointermove', onPointerMove);
       hitBtn.removeEventListener('pointerup', onPointerUp);

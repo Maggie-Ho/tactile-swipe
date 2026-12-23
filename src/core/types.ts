@@ -171,6 +171,8 @@ export interface SwipeSkin {
   resetMaxOnCancel?: boolean;
   /** Keep RAF running after completion (e.g. live flickering flame on match skin) */
   continuousDoneAnimation?: boolean;
+  /** Keep RAF running gently while idle & visible (e.g. iOS shimmer sweep, prism halo, OLED wave) */
+  continuousIdleAnimation?: boolean;
   /** Short category badge for Playground/docs */
   category?: string;
   labelStyle?: LabelStyleConfig;
